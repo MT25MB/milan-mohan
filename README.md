@@ -1,75 +1,31 @@
-# Milan Mohan - Personal Website
+# Milan Mohan Portfolio
 
-A single-page personal academic website for Milan Mohan, AI/ML researcher at Algoverse AI Research.
+A responsive React portfolio with an animated dialogue scene, a career dossier, four featured GitHub projects, reduced-motion controls, and optional synthesized interface sounds.
 
-## Features
+## Run locally
 
-- Single-page design with smooth section navigation
-- Dark/light mode toggle (persisted in localStorage)
-- Fully responsive (mobile, tablet, desktop)
-- Scroll-reveal animations using Intersection Observer
-- Glassmorphism navigation with active link highlighting
-- Expandable abstract for research paper
-- No frameworks pure HTML/CSS/JS
+Requires Node.js 22 or newer.
 
-## Deployment to Cloudflare Pages from GitHub
-
-### Step 1: Push to GitHub
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: Milan Mohan personal website"
-git branch -M main
-git remote add origin https://github.com/MT25MB/milan-mohan.git
-git push -u origin main
+```sh
+npm ci
+npm run dev
 ```
 
-### Step 2: Deploy on Cloudflare Pages
+## Publish with GitHub Pages
 
-1. Go to https://pages.cloudflare.com and sign in
-2. Click "Create a project" → "Connect to Git"
-3. Authorize Cloudflare and select your GitHub repo
-4. Configure build settings:
-   - Framework preset: **None**
-   - Build command: *(leave blank)*
-   - Build output directory: `/` (root)
-5. Click "Save and Deploy"
-6. Your site will be live at `https://your-project.pages.dev`
+This folder includes a GitHub Actions workflow that builds and deploys the site.
 
-### Step 3: Custom Domain (Optional)
+1. Upload the contents of this folder to the root of a GitHub repository.
+2. Open **Settings → Pages** in the repository.
+3. Under **Build and deployment**, choose **GitHub Actions**.
+4. Push to the `main` branch. The workflow builds the Vite app and publishes it.
 
-1. In Cloudflare Pages → your project → Custom domains
-2. Add your domain and follow DNS configuration steps
+The Vite base path is relative, so imported assets work on both project pages and user pages. No manual `dist` upload is needed.
 
-## Before Deploying
+## Content and behavior
 
-- [ ] Replace the profile photo placeholder (search for `PROFILE PHOTO` in `index.html`)
-- [ ] Add your email address (search for `ADD YOUR EMAIL HERE` in `index.html`)
-
-## File Structure
-
-```
-/
-├── index.html        ← Main page (all content lives here)
-├── style.css         ← All styles
-├── script.js         ← Smooth scroll, theme toggle, animations
-├── README.md         ← This file
-└── assets/
-    └── (profile photo goes here)
-```
-
-## Local Development
-
-Simply open `index.html` in a browser no build step required.
-
-```bash
-# Or use a local server
-npx serve .
-# or
-python -m http.server 8000
-```
-
-## License
-
-Personal website, not open source.
+- Edit the profile, dialogue, research, education, experience, recognition, and featured projects in `src/data/portfolio.ts`.
+- The Projects panel highlights Weightless, Sunny, MurmurAI, and Briefr. Each card links to its GitHub repository and to a project site when one is available.
+- LinkedIn profile counts are a public-profile snapshot. The volunteer total reflects Milan's correction to 170+ hours; edit `src/data/portfolio.ts` as the profile changes.
+- The centered portrait in `src/assets/milan-mohan-portrait-cropped.png` uses the transparent image Milan supplied.
+- Sound effects are synthesized in the browser and start muted. The SFX control enables them after a user click. The Reduce Motion toggle also honors the operating-system preference.
