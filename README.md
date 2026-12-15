@@ -1,4 +1,4 @@
-# Milan Mohan — Personal Website
+# Milan Mohan - Personal Website
 
 A single-page personal academic website for Milan Mohan, AI/ML researcher at Algoverse AI Research.
 
@@ -10,7 +10,7 @@ A single-page personal academic website for Milan Mohan, AI/ML researcher at Alg
 - Scroll-reveal animations using Intersection Observer
 - Glassmorphism navigation with active link highlighting
 - Expandable abstract for research paper
-- No frameworks — pure HTML/CSS/JS
+- No frameworks pure HTML/CSS/JS
 
 ## Deployment to Cloudflare Pages from GitHub
 
@@ -61,7 +61,7 @@ git push -u origin main
 
 ## Local Development
 
-Simply open `index.html` in a browser — no build step required.
+Simply open `index.html` in a browser no build step required.
 
 ```bash
 # Or use a local server
@@ -72,4 +72,4 @@ python -m http.server 8000
 
 ## License
 
-Personal website — not open source.
+Personal website, not open source.
